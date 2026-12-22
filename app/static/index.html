@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名前の置き換え</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>名前の置き換え</h1>
+  <nav>
+    <button data-page="hide" aria-current="page">隠す</button>
+    <button data-page="back">元に戻す</button>
+    <button data-page="list">登録した名前</button>
+  </nav>
+</header>
+<p id="error" role="alert" hidden></p>
+
+<main id="hide">
+  <section>
+    <h2>1. 文字起こしを貼り付ける</h2>
+    <textarea id="src" rows="9" aria-label="元の文章" placeholder="ここに貼り付けてください。文章は保存されません。"></textarea>
+    <button id="run" class="main">置き換える</button>
+    <span id="busy" role="status"></span>
+  </section>
+
+  <section id="review" hidden>
+    <h2>2. 見つかった名前を確認する</h2>
+    <p id="summary"></p>
+    <table>
+      <thead><tr><th>隠す</th><th>名前</th><th>回数</th><th>前後の文</th><th>置き換え先</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="looseBox" hidden>
+      <h3>隠していないカタカナの言葉</h3>
+      <p>会社名や人名が混ざっていたら、押すと隠せます。</p>
+      <div id="loose" class="chips"></div>
+    </div>
+    <div id="ignoredBox" hidden>
+      <h3>前に「名前ではない」とした言葉</h3>
+      <p>今回は名前として使われていたら、押すと隠せます。</p>
+      <div id="ignored" class="chips"></div>
+    </div>
+    <h3>足りない名前を足す</h3>
+    <form id="addForm">
+      <input id="addName" aria-label="足す名前" autocomplete="off">
+      <select id="addKind" aria-label="種類"><option>人物</option><option>会社</option></select>
+      <button>足す</button>
+      <span id="addNote" role="status"></span>
+    </form>
+  </section>
+
+  <section id="result" hidden>
+    <h2>3. AIに渡す文章</h2>
+    <div id="masked" class="paper locked" tabindex="0"></div>
+    <button id="ok" class="main">確認しました</button>
+    <button id="copy" disabled>コピー</button>
+    <span id="copyNote" role="status">「確認しました」を押すとコピーできます。</span>
+  </section>
+</main>
+
+<main id="back" hidden>
+  <section>
+    <h2>AIの返事を貼り付ける</h2>
+    <textarea id="reply" rows="10" aria-label="AIの返事"></textarea>
+    <button id="undo" class="main">元に戻す</button>
+  </section>
+  <section id="backResult" hidden>
+    <h2>元の名前に戻した文章</h2>
+    <ul id="notes"></ul>
+    <div id="restored" class="paper" tabindex="0"></div>
+    <button id="copyBack">コピー</button>
+    <span id="copyBackNote" role="status">本当の名前が入っています。AIには渡さないでください。</span>
+  </section>
+</main>
+
+<main id="list" hidden>
+  <section>
+    <h2>登録した名前</h2>
+    <p>保存先: <code id="folder"></code></p>
+    <p>削除すると、その番号が入った古い文章は元に戻せなくなります。番号は使い回しません。</p>
+    <table><thead><tr><th>番号</th><th>名前</th><th>別の呼び方</th><th></th></tr></thead><tbody id="entries"></tbody></table>
+    <h3>名前ではないとした言葉</h3>
+    <p>押すと、次回からまた候補に出ます。</p>
+    <div id="ignoreList" class="chips"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

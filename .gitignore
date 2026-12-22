@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.log
+# 秘密のデータは入れない（対応表・文字起こし・録音）
+mapping*.json
+*.wav
+*.mp3
+*.m4a
+/data/
+/private/

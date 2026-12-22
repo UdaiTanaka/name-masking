@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "deny": ["Read(~/.name-masking/**)", "Edit(~/.name-masking/**)"],
+    "ask": ["Bash(git push:*)", "Bash(git reset --hard:*)", "Bash(git clean:*)", "Bash(git commit --no-verify:*)",
+            "Edit(tests/**)", "Edit(bench/**)", "Edit(hooks/**)", "Edit(scripts/check.sh)"]
+  }
+}
